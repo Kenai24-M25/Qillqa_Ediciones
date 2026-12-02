@@ -4,23 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Qillqa Ediciones</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef2f9;--ink:#0f1f3d;--main:#12306b;--acc:#f2b705;--card:#fff;--mut:#55627a;--line:#d5dcea;--ok:#1b8a4b;--bad:#c0392b}
-body.hc{--bg:#2b1a12;--ink:#f6ead2;--main:#c9a24b;--acc:#c9a24b;--card:#3a2418;--mut:#c9b18f;--line:#5b3b2a}
+:root{--bg:#f5f3ee;--ink:#17213a;--main:#1d3557;--acc:#d9a441;--card:#fffefb;--mut:#5d6477;--line:#e2ddd0;--ok:#1b8a4b;--bad:#c0392b}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Trebuchet MS",Verdana,sans-serif;transition:background .3s}
-h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15;margin:0 0 .5em}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans","Segoe UI",sans-serif}
+h1,h2,h3,.logo,.price{font-family:"Fraunces",Georgia,serif}
+h1,h2,h3{line-height:1.15;margin:0 0 .5em;font-weight:700}
 h1{font-size:clamp(2rem,5vw,3.4rem)}h2{font-size:1.7rem}h3{font-size:1.1rem;margin-top:1.2em}
 header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:3px solid var(--acc);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:10px 20px}
-.logo{font:700 1.7rem Georgia,serif;color:var(--main);border-bottom:4px solid var(--acc);line-height:1.1}
-body.hc .logo{color:var(--acc)}
+.logo{font-size:1.5rem;font-weight:700;color:var(--main);border-bottom:4px solid var(--acc);line-height:1.1;text-decoration:none}
 .tabs{display:flex;gap:6px}
 .tabs button{padding:10px 18px;border:2px solid var(--main);background:transparent;color:var(--ink);font:inherit;font-weight:700;cursor:pointer;border-radius:6px}
 .tabs button.on{background:var(--main);color:#fff}
-body.hc .tabs button.on{color:#2b1a12}
 main{max-width:1050px;margin:0 auto;padding:24px 18px 60px}
-.hero{padding:34px 0 20px}
-.hero p{max-width:60ch;color:var(--mut);font-size:1.1rem}
+.hero{position:relative;overflow:hidden;border-radius:14px;color:#fff;padding:56px 34px;margin-top:6px}
+.hero p{max-width:60ch;color:rgba(255,255,255,.9);font-size:1.1rem}
+.hero .go.alt{color:#fff;border-color:#fff}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px;margin:18px 0}
 .grid{display:grid;grid-template-columns:1.3fr 1fr;gap:26px}
 @media(max-width:760px){.grid{grid-template-columns:1fr}}
@@ -39,8 +41,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .book.gold span{color:#f6d56b;text-shadow:0 0 8px #f2b705;border:2px solid #f2b705;padding:8px}
 .book.matte{filter:saturate(.8)}
 .book.gloss{background-image:linear-gradient(115deg,rgba(255,255,255,.35),transparent 40%),linear-gradient(135deg,#1c4a9c,#0c2354)}
-.price{font:700 2rem Georgia,serif;color:var(--main)}
-body.hc .price{color:var(--acc)}
+.price{font-size:2rem;font-weight:700;color:var(--main)}
 .big{font-size:2.3rem}
 .ed{display:flex;gap:8px;flex-wrap:wrap}
 .ed button{flex:1;min-width:120px;padding:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;cursor:pointer;font:inherit}
@@ -53,24 +54,57 @@ body.hc .price{color:var(--acc)}
 table{width:100%;border-collapse:collapse;font-size:.92rem}
 td,th{padding:7px;border-bottom:1px solid var(--line);text-align:left}
 #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--main);color:#fff;padding:12px 20px;border-radius:8px;display:none;z-index:9;max-width:90%}
-body.hc #toast{color:#2b1a12}
 footer{text-align:center;padding:26px 16px;border-top:1px solid var(--line);color:var(--mut);font-size:.9rem}
 .seal{display:inline-block;border:2px solid var(--mut);padding:4px 12px;border-radius:6px;margin:6px;font-weight:700}
+:root{--ib:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%2314284a'/%3E%3Crect x='30' y='130' width='34' height='170' fill='%231f4a85'/%3E%3Crect x='68' y='90' width='30' height='210' fill='%23d9a441'/%3E%3Crect x='102' y='150' width='40' height='150' fill='%23274f7a'/%3E%3Crect x='146' y='105' width='28' height='195' fill='%23b8862f'/%3E%3Crect x='178' y='135' width='36' height='165' fill='%232a5d9f'/%3E%3Crect x='218' y='80' width='32' height='220' fill='%23e8c36a'/%3E%3Crect x='254' y='155' width='38' height='145' fill='%231f4a85'/%3E%3Crect x='296' y='115' width='30' height='185' fill='%23d9a441'/%3E%3Crect x='330' y='140' width='40' height='160' fill='%23274f7a'/%3E%3C/svg%3E");--ih:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84'%3E%3Crect width='84' height='84' fill='%232a1d2c'/%3E%3Cpath d='M42 8l34 34-34 34L8 42z M42 24l18 18-18 18-18-18z' fill='none' stroke='%23d9a441' stroke-width='2.5' opacity='.5'/%3E%3Ccircle cx='42' cy='42' r='4' fill='%23a9533a'/%3E%3C/svg%3E")}
+.pb,.hb{background-color:#14284a;background-image:url(fondo-books.jpg),var(--ib);background-size:cover,cover;background-position:center,center bottom;background-repeat:no-repeat}
+.ph,.hh{background-color:#2a1d2c;background-image:url(fondo-habla.jpg),var(--ih);background-size:cover,84px;background-position:center;background-repeat:no-repeat,repeat}
+.panel::before,.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(14,24,48,.9),rgba(14,24,48,.3))}
+.ph::before,.hh::before{background:linear-gradient(to top,rgba(34,22,38,.9),rgba(34,22,38,.3))}
+.panel>*,.hero>*{position:relative}
+#home{display:flex;height:calc(100vh - 66px);min-height:520px}
+.panel{flex:1;position:relative;border:0;color:#fff;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:5vw;text-align:left;font:inherit;overflow:hidden;transition:flex .5s ease}
+.panel:hover,.panel:focus-visible{flex:1.45}
+.panel:focus-visible{outline:4px solid var(--acc);outline-offset:-4px}
+.panel h2{font-size:clamp(2rem,4.5vw,3.6rem);margin:0;border-bottom:4px solid var(--acc);padding-bottom:10px;width:fit-content}
+.panel .tag{margin:0;font-weight:700;color:var(--acc)}
+.panel .desc{margin:0;max-width:34ch;max-height:0;opacity:0;overflow:hidden;transition:max-height .5s,opacity .5s}
+.panel:hover .desc,.panel:focus-visible .desc{max-height:220px;opacity:1}
+.panel .enter{font-weight:700}
+@media(hover:none),(max-width:760px){.panel .desc{max-height:none;opacity:1}}
+@media(max-width:760px){#home{flex-direction:column;height:auto}.panel{min-height:48vh}}
+.logo{display:inline-block}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <header>
-  <div class="logo">Qillqa</div>
-  <div class="tabs">
-    <button id="tb" class="on" onclick="vista('books')">Qillqa Books</button>
-    <button id="th" onclick="vista('hc')">Habla Causa</button>
-  </div>
+  <a class="logo" href="#" translate="no" onclick="vista('home');return false">Qillqa Ediciones</a>
+  <nav class="tabs" id="nav" hidden>
+    <button id="tb" translate="no" onclick="vista('books')">Qillqa Books</button>
+    <button id="th" translate="no" onclick="vista('hc')">Habla Causa</button>
+  </nav>
 </header>
 
+<!-- ========== PORTADA ========== -->
+<section id="home">
+  <button class="panel pb" onclick="vista('books')">
+    <h2 translate="no">Qillqa Books</h2>
+    <p class="tag">Edición y fabricación de libros</p>
+    <p class="desc">Diseñamos, tramitamos, imprimimos y enviamos tu libro. Cotiza al instante desde Colombia o cualquier país de Latinoamérica.</p>
+    <span class="enter">Entrar</span>
+  </button>
+  <button class="panel ph" onclick="vista('hc')">
+    <h2 translate="no">Habla Causa</h2>
+    <p class="tag">Agenda Premium 2027 de colección</p>
+    <p class="desc">Una agenda con la gastronomía y los textiles del Perú. Llega a tu puerta con todo incluido y con un pasaporte digital de autenticidad.</p>
+    <span class="enter">Entrar</span>
+  </button>
+</section>
+
 <!-- ========== QILLQA BOOKS ========== -->
-<main id="books">
-  <section class="hero">
+<main id="books" hidden>
+  <section class="hero hb">
     <h1>Tu libro completo, desde un solo lugar</h1>
     <p>Diseño, trámites, impresión y envío. Una editorial peruana con 49 años de trayectoria, certificada ISO 9001, ISO 27001, BRCGS y PEFC.</p>
     <button class="go" onclick="document.getElementById('cfg').scrollIntoView({behavior:'smooth'})">Configura tu libro</button>
@@ -140,8 +174,8 @@ footer{text-align:center;padding:26px 16px;border-top:1px solid var(--line);colo
 </main>
 
 <!-- ========== HABLA CAUSA ========== -->
-<main id="hc" hidden>
-  <section class="hero">
+<main id="hc" translate="no" hidden>
+  <section class="hero hh">
     <h1>Habla Causa</h1>
     <p>A collectible 2027 planner that tells the story of Peruvian cuisine. Cusco textile patterns, 3D relief cover, PEFC cream paper, delivered to your door with duties included.</p>
   </section>
@@ -182,7 +216,7 @@ footer{text-align:center;padding:26px 16px;border-top:1px solid var(--line);colo
   </section>
 </main>
 
-<footer>
+<footer id="foot" hidden>
   <span class="seal">Marca Perú</span><span class="seal">ISO 9001</span><span class="seal">ISO 27001</span><span class="seal">BRCGS</span><span class="seal">PEFC</span>
   <p>Libro de Reclamaciones · Políticas de privacidad · Términos y condiciones</p>
   <p>Qillqa Ediciones S.A. · Prototipo académico UPN · COME1507A. Precios y datos de ejemplo.</p>
@@ -236,9 +270,9 @@ const $ = id => document.getElementById(id);
 function toast(t) { const x = $("toast"); x.textContent = t; x.style.display = "block"; setTimeout(() => x.style.display = "none", 3500); }
 
 window.vista = v => {
-  $("books").hidden = v !== "books"; $("hc").hidden = v !== "hc";
+  ["home", "books", "hc"].forEach(id => $(id).hidden = id !== v);
+  $("nav").hidden = v === "home"; $("foot").hidden = v === "home";
   $("tb").classList.toggle("on", v === "books"); $("th").classList.toggle("on", v === "hc");
-  document.body.classList.toggle("hc", v === "hc");
   document.documentElement.lang = v === "hc" ? "en" : "es";
   window.scrollTo(0, 0);
 };
