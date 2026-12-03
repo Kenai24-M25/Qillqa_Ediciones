@@ -240,6 +240,26 @@ body:not(.auth) #ped{display:none!important}
 #hcok{border-left:4px solid var(--ok);padding:6px 12px;margin-top:14px}
 body:not(.auth) #hcbuy,body.auth #hcgate,body:not(.owner) #hcpass{display:none!important}
 @media(max-width:760px){.edg,.box2{grid-template-columns:1fr}}
+.sc{perspective:900px;height:320px;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:grab}
+.sc:active{cursor:grabbing}
+.b3{--w:170px;--h:240px;--d:14px;position:relative;width:var(--w);height:var(--h);transform-style:preserve-3d;transform:rotateX(-6deg) rotateY(-28deg)}
+.b3.t{transition:transform .6s}
+.b3 i{position:absolute;display:block;backface-visibility:hidden}
+.b3 .ff,.b3 .fk{inset:0;background:#14284a center/cover;transform:translateZ(calc(var(--d)/2))}
+.b3 .fk{transform:rotateY(180deg) translateZ(calc(var(--d)/2))}
+.b3 .ff::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.35),transparent 6%)}
+.b3 .fs{width:var(--d);height:100%;left:calc(50% - var(--d)/2);background:linear-gradient(90deg,#0c2354,#1c4a9c);transform:rotateY(-90deg) translateZ(calc(var(--w)/2))}
+.b3 .fp{width:var(--d);height:calc(100% - 6px);top:3px;left:calc(50% - var(--d)/2);background:repeating-linear-gradient(0deg,#fffdf6 0 2px,#e6dfcb 2px 3px);transform:rotateY(90deg) translateZ(calc(var(--w)/2 - 3px))}
+.b3 .ft,.b3 .fb{width:calc(100% - 6px);left:3px;height:var(--d);top:calc(50% - var(--d)/2);background:repeating-linear-gradient(90deg,#fffdf6 0 2px,#e6dfcb 2px 3px)}
+.b3 .ft{transform:rotateX(90deg) translateZ(calc(var(--h)/2 - 3px))}
+.b3 .fb{transform:rotateX(-90deg) translateZ(calc(var(--h)/2 - 3px))}
+.b3[data-k~=matte] .ff,.b3[data-k~=matte] .fk{filter:saturate(.85)}
+.b3[data-k~=gloss] .ff::after{background:linear-gradient(115deg,rgba(255,255,255,.4),transparent 45%),linear-gradient(90deg,rgba(0,0,0,.35),transparent 6%)}
+.b3[data-k~=gold] .ff{box-shadow:inset 0 0 0 3px #f2b705}
+.b3[data-k~=ring] .fs{background:repeating-linear-gradient(0deg,#222 0 6px,#c9c9c9 6px 9px)}
+#iv img{max-width:100%;border:1px solid var(--line);border-radius:4px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.ivb{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
+.ivb button{margin:0!important;padding:8px 12px!important}
 </style>
 </head>
 <body>
@@ -359,6 +379,12 @@ body:not(.auth) #hcbuy,body.auth #hcgate,body:not(.owner) #hcpass{display:none!i
 
       </div>
       <aside class="sum">
+        <div id="v3" hidden>
+          <div class="sc" id="sc"><div class="b3" id="b3" data-k="matte"><i class="ff"></i><i class="fk"></i><i class="fs"></i><i class="fp"></i><i class="ft"></i><i class="fb"></i></div></div>
+          <div class="ivb"><button class="go alt" data-a="-28">Portada</button><button class="go alt" data-a="-90">Lomo</button><button class="go alt" data-a="152">Contraportada</button></div>
+          <div class="note">Arrastra para girar</div>
+        </div>
+        <div id="iv" hidden><img id="ivimg" alt=""><div class="ivb"><button class="go alt" id="ivp" aria-label="Anterior">‹</button><span id="ivn"></span><button class="go alt" id="ivx" aria-label="Siguiente">›</button></div></div>
         <div class="book matte" id="bk"><span>Tu libro</span></div>
         <h3>Tu configuración</h3>
         <div class="note cfgres">—</div>
@@ -739,13 +765,58 @@ window.vista = v => {
 /* ---------- Qillqa Books ---------- */
 let ultimo = null;
 const getQty = () => $("qty").value === "otra" ? Math.min(1e6, Math.floor(+$("qty2").value) || 0) : +$("qty").value;
-window.validar = (el, nombre) => {
+const PJ = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf";
+let pjP = null, ivDoc = null, ivN = 1, rx = -6, ry = -28;
+const pjs = () => pjP || (pjP = new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = PJ + ".min.js"; sc.onload = () => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = PJ + ".worker.min.js"; ok(window.pdfjsLib); }; sc.onerror = () => { pjP = null; no(); }; document.head.appendChild(sc); }));
+const ang = () => { $("b3").style.transform = "rotateX(" + rx + "deg) rotateY(" + ry + "deg)"; };
+async function pagina(doc, n, w) {
+  const pg = await doc.getPage(n), v0 = pg.getViewport({ scale: 1 }), vp = pg.getViewport({ scale: w / v0.width }), c = document.createElement("canvas");
+  c.width = vp.width; c.height = vp.height;
+  await pg.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
+  return c;
+}
+async function ivShow() {
+  if (!ivDoc) return;
+  $("ivimg").src = (await pagina(ivDoc, ivN, 420)).toDataURL("image/jpeg", .85);
+  $("ivn").textContent = tr("Página") + " " + ivN + " / " + ivDoc.numPages;
+}
+async function vista3d(id, f) {
+  const doc = await (await pjs()).getDocument({ data: await f.arrayBuffer() }).promise;
+  const v = (await doc.getPage(1)).getViewport({ scale: 1 }), mm = Math.round(v.width * 25.4 / 72) + "×" + Math.round(v.height * 25.4 / 72) + " mm";
+  if (id === "f1") {
+    const c = await pagina(doc, 1, 900), spread = v.width / v.height > 1.3, fw = Math.round(c.height * 154 / 216);
+    const cut = (x, wd) => { const o = document.createElement("canvas"); o.width = wd; o.height = c.height; o.getContext("2d").drawImage(c, x, 0, wd, c.height, 0, 0, wd, c.height); return o.toDataURL("image/jpeg", .85); };
+    $("b3").querySelector(".ff").style.backgroundImage = "url(" + (spread ? cut(c.width - fw, fw) : c.toDataURL("image/jpeg", .85)) + ")";
+    if (spread) $("b3").querySelector(".fk").style.backgroundImage = "url(" + cut(0, fw) + ")";
+    $("b3").style.setProperty("--h", Math.round(170 * (spread ? 216 / 154 : v.height / v.width)) + "px");
+    $("v3").hidden = false; $("bk").hidden = true; rx = -6; ry = -28; ang();
+  } else {
+    ivDoc = doc; ivN = 1; $("iv").hidden = false;
+    $("b3").style.setProperty("--d", Math.min(70, Math.max(12, 8 + doc.numPages * .9)) + "px");
+    await ivShow();
+  }
+  return { n: doc.numPages, mm };
+}
+const vm = {};
+window.validar = async (el, nombre) => {
   const f = el.files[0]; if (!f) return;
   const ok = f.name.toLowerCase().endsWith(".pdf") && f.size < 50e6;
-  $("val").innerHTML = ok
-    ? "✔ " + nombre + " válida: " + f.name + " · 148×210 mm · sangrado 3 mm"
-    : "✘ " + nombre + ": sube un archivo PDF de menos de 50 MB.";
+  const base = "✔ " + nombre + " válida: " + esc(f.name), show = () => { $("val").innerHTML = Object.values(vm).join("<br>"); };
+  vm[el.id] = ok ? base : "✘ " + nombre + ": sube un archivo PDF de menos de 50 MB."; show();
+  if (!ok) return;
+  try { const r = await vista3d(el.id, f); vm[el.id] = base + " · " + r.n + " pág. · " + r.mm; }
+  catch (e) { vm[el.id] = base; }
+  show();
 };
+(() => {
+  const sc = $("sc"); let d = null;
+  sc.onpointerdown = e => { d = [e.clientX, e.clientY]; sc.setPointerCapture(e.pointerId); $("b3").classList.remove("t"); };
+  sc.onpointermove = e => { if (!d) return; ry += (e.clientX - d[0]) * .6; rx = Math.max(-40, Math.min(40, rx - (e.clientY - d[1]) * .4)); d = [e.clientX, e.clientY]; ang(); };
+  sc.onpointerup = sc.onpointercancel = () => { d = null; };
+  document.querySelectorAll("#v3 [data-a]").forEach(b => b.onclick = () => { $("b3").classList.add("t"); ry = +b.dataset.a; rx = -6; ang(); });
+  $("ivp").onclick = () => { if (ivN > 1) { ivN--; ivShow(); } };
+  $("ivx").onclick = () => { if (ivDoc && ivN < ivDoc.numPages) { ivN++; ivShow(); } };
+})();
 window.modo = (m, ir) => {
   ["cfg", "cot"].forEach(k => { $(k).hidden = k !== m; $("o-" + k).classList.toggle("on", k === m); $("o-" + k).setAttribute("aria-pressed", k === m); });
   if (ir) $("opts").scrollIntoView({ behavior: "smooth" });
@@ -771,7 +842,7 @@ window.calc = () => {
   $("pt").textContent = mon + " " + fmt(total * tc);
   if (q < 1) { $("pu").textContent = "—"; $("pt").textContent = "—"; }
   const b = $("bind"), bk = $("bk");
-  bk.className = "book " + clase + (b.selectedIndex == 1 ? " soft" : b.selectedIndex == 2 ? " ring" : "");
+  $("b3").dataset.k = clase + (b.selectedIndex == 1 ? " soft" : b.selectedIndex == 2 ? " ring" : ""); bk.className = "book " + clase + (b.selectedIndex == 1 ? " soft" : b.selectedIndex == 2 ? " ring" : "");
   $("res").textContent = b.options[b.selectedIndex].text + " · " + q + " " + tr("ejemplares");
   const sv = [...document.querySelectorAll(".sv:checked")].map(c => c.parentElement.textContent.trim());
   document.querySelectorAll(".cfgres").forEach(e => e.textContent = [b.options[b.selectedIndex].text, $("fin").selectedOptions[0].text, ...sv].join(" · "));
@@ -1326,6 +1397,11 @@ const ROWS = [
 ["Lima → Nueva York","Lima → New York","Lima → Nova York","Lima → New York"],
 ["Mis últimos pedidos","My latest orders","Meus últimos pedidos","Mes dernières commandes"],
 ["Aún no hay pedidos.","No orders yet.","Ainda não há pedidos.","Aucune commande pour l’instant."],
+["Portada","Cover","Capa","Couverture"],
+["Lomo","Spine","Lombada","Dos"],
+["Contraportada","Back cover","Contracapa","Quatrième de couverture"],
+["Arrastra para girar","Drag to rotate","Arraste para girar","Faites glisser pour tourner"],
+["Página","Page","Página","Page"],
 ];
 const IDX = { es: 0, en: 1, pt: 2, fr: 3 };
 const LUT = new Map();
