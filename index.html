@@ -242,21 +242,43 @@ body:not(.auth) #hcbuy,body.auth #hcgate,body:not(.owner) #hcpass{display:none!i
 @media(max-width:760px){.edg,.box2{grid-template-columns:1fr}}
 .sc{perspective:900px;height:320px;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:grab}
 .sc:active{cursor:grabbing}
-.b3{--w:170px;--h:240px;--d:14px;position:relative;width:var(--w);height:var(--h);transform-style:preserve-3d;transform:rotateX(-6deg) rotateY(-28deg)}
+.b3{--w:170px;--h:240px;--d:14px;--o:3px;position:relative;width:var(--w);height:var(--h);transform-style:preserve-3d;transform:rotateX(-6deg) rotateY(-28deg)}
 .b3.t{transition:transform .6s}
 .b3 i{position:absolute;display:block;backface-visibility:hidden}
 .b3 .ff,.b3 .fk{inset:0;background:#14284a center/cover;transform:translateZ(calc(var(--d)/2))}
 .b3 .fk{transform:rotateY(180deg) translateZ(calc(var(--d)/2))}
 .b3 .ff::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.35),transparent 6%)}
 .b3 .fs{width:var(--d);height:100%;left:calc(50% - var(--d)/2);background:linear-gradient(90deg,#0c2354,#1c4a9c);transform:rotateY(-90deg) translateZ(calc(var(--w)/2))}
-.b3 .fp{width:var(--d);height:calc(100% - 6px);top:3px;left:calc(50% - var(--d)/2);background:repeating-linear-gradient(0deg,#fffdf6 0 2px,#e6dfcb 2px 3px);transform:rotateY(90deg) translateZ(calc(var(--w)/2 - 3px))}
-.b3 .ft,.b3 .fb{width:calc(100% - 6px);left:3px;height:var(--d);top:calc(50% - var(--d)/2);background:repeating-linear-gradient(90deg,#fffdf6 0 2px,#e6dfcb 2px 3px)}
-.b3 .ft{transform:rotateX(90deg) translateZ(calc(var(--h)/2 - 3px))}
-.b3 .fb{transform:rotateX(-90deg) translateZ(calc(var(--h)/2 - 3px))}
-.b3[data-k~=matte] .ff,.b3[data-k~=matte] .fk{filter:saturate(.85)}
-.b3[data-k~=gloss] .ff::after{background:linear-gradient(115deg,rgba(255,255,255,.4),transparent 45%),linear-gradient(90deg,rgba(0,0,0,.35),transparent 6%)}
-.b3[data-k~=gold] .ff{box-shadow:inset 0 0 0 3px #f2b705}
+.b3 .fp{width:var(--d);height:calc(100% - var(--o)*2);top:var(--o);left:calc(50% - var(--d)/2);background:repeating-linear-gradient(0deg,#fffdf6 0 2px,#e6dfcb 2px 3px);transform:rotateY(90deg) translateZ(calc(var(--w)/2 - var(--o)))}
+.b3 .ft,.b3 .fb{width:calc(100% - var(--o)*2);left:var(--o);height:var(--d);top:calc(50% - var(--d)/2);background:repeating-linear-gradient(90deg,#fffdf6 0 2px,#e6dfcb 2px 3px)}
+.b3 .ft{transform:rotateX(90deg) translateZ(calc(var(--h)/2 - var(--o)))}
+.b3 .fb{transform:rotateX(-90deg) translateZ(calc(var(--h)/2 - var(--o)))}
+.b3[data-k~=matte] .ff,.b3[data-k~=matte] .fk{filter:saturate(.8) contrast(.95) brightness(.98)}
+.b3[data-k~=gloss] .ff,.b3[data-k~=gloss] .fk{filter:saturate(1.15) contrast(1.08)}
+.b3[data-k~=gloss] .ff::after{background:linear-gradient(115deg,rgba(255,255,255,.55),rgba(255,255,255,0) 38%,rgba(255,255,255,.18) 60%,rgba(255,255,255,0) 72%),linear-gradient(90deg,rgba(0,0,0,.35),transparent 6%)}
+.b3[data-k~=gold] .ff{box-shadow:inset 0 0 0 3px #f2b705,inset 0 0 0 6px rgba(0,0,0,.25),inset 0 0 22px rgba(242,183,5,.55)}
 .b3[data-k~=ring] .fs{background:repeating-linear-gradient(0deg,#222 0 6px,#c9c9c9 6px 9px)}
+.b3[data-k~=emboss] .ff{outline:2px solid rgba(255,255,255,.22);outline-offset:-16px;box-shadow:inset 3px 3px 6px rgba(255,255,255,.35),inset -3px -3px 6px rgba(0,0,0,.45)}
+.b3[data-k~=hard]{--o:5px}
+.b3[data-k~=hard] .fs{background:linear-gradient(90deg,#0a1c44,#2a5cb8 45%,#0a1c44)}
+.b3[data-k~=soft]{--o:0px}
+.b3[data-k~=soft] .ff,.b3[data-k~=soft] .fk{border-radius:2px 5px 5px 2px}
+.b3[data-k~=ring]{--o:0px}
+.b3[data-k~=ring] .ff::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:10px;background:radial-gradient(circle,#0b0b0b 3px,rgba(0,0,0,0) 3.6px) 0 0/10px 16px repeat-y}
+.b3[data-k~=saddle]{--o:0px}
+.b3[data-k~=saddle] .fs{background:linear-gradient(0deg,transparent 22%,#c9c9c9 22% 24%,transparent 24% 76%,#c9c9c9 76% 78%,transparent 78%),linear-gradient(90deg,#0c2354,#1c4a9c)}
+.b3[data-k~=flaps] .ff::before{content:"";position:absolute;top:0;bottom:0;right:0;width:14%;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.28));border-left:1px solid rgba(255,255,255,.35)}
+.b3[data-k~=wireo]{--o:0px}
+.b3[data-k~=wireo] .ff::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:8px;background:radial-gradient(circle,#0b0b0b 2.2px,rgba(0,0,0,0) 2.8px) 0 0/8px 12px repeat-y}
+.b3[data-k~=wireo] .fs{background:repeating-linear-gradient(0deg,#2b2b2b 0 3px,#d4d4d4 3px 5px,#2b2b2b 5px 8px)}
+.b3[data-k~=jacket]{--o:6px}
+.b3[data-k~=jacket] .ff::before{content:"";position:absolute;left:9%;top:0;bottom:0;width:2px;background:rgba(0,0,0,.25);box-shadow:1px 0 0 rgba(255,255,255,.28)}
+.b3[data-k~=sewn]{--o:0px}
+.b3[data-k~=sewn] .fs{background:repeating-linear-gradient(0deg,transparent 0 22px,rgba(255,255,255,.55) 22px 24px),linear-gradient(90deg,#0c2354,#1c4a9c)}
+.b3[data-k~=softtouch] .ff,.b3[data-k~=softtouch] .fk{filter:saturate(.75) contrast(.92) brightness(.97)}
+.b3[data-k~=uv] .ff::after{background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.5) 34%,transparent 38%,transparent 55%,rgba(255,255,255,.35) 58%,transparent 62%),linear-gradient(90deg,rgba(0,0,0,.35),transparent 6%)}
+.b3[data-k~=silver] .ff{box-shadow:inset 0 0 0 3px #cfd8e3,inset 0 0 0 6px rgba(0,0,0,.25),inset 0 0 22px rgba(207,216,227,.55)}
+.book.emboss{box-shadow:8px 8px 0 rgba(0,0,0,.15),inset 3px 3px 6px rgba(255,255,255,.3),inset -3px -3px 6px rgba(0,0,0,.4)}
 #iv img{max-width:100%;border:1px solid var(--line);border-radius:4px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
 .ivb{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
 .ivb button{margin:0!important;padding:8px 12px!important}
@@ -362,12 +384,16 @@ body:not(.auth) #hcbuy,body.auth #hcgate,body:not(.owner) #hcpass{display:none!i
           <select id="bind" onchange="calc()">
             <option value="1.93">Tapa dura</option><option value="1.30">Tapa blanda</option>
             <option value="1.10">Anillado</option><option value="0.80">Cuadernillo</option>
+            <option value="1.45">Tapa blanda con solapas</option><option value="1.25">Wire-O (doble espiral)</option>
+            <option value="2.30">Tapa dura con sobrecubierta</option><option value="1.60">Lomo cosido</option>
           </select></label>
         <label>Acabado
           <select id="fin" onchange="calc()">
             <option value="0.20|matte">Laminado mate</option><option value="0.20|gloss">Laminado brillo</option>
             <option value="0.55|gold">Laminado mate + hot stamping dorado</option>
-            <option value="0.60|matte">Laminado mate + repujado</option>
+            <option value="0.60|matte emboss">Laminado mate + repujado</option>
+            <option value="0.35|matte softtouch">Laminado soft touch</option><option value="0.45|matte uv">Barniz UV selectivo</option>
+            <option value="0.55|matte silver">Laminado mate + hot stamping plateado</option>
           </select></label>
         <div class="note">Papel con certificación PEFC (bosques gestionados).</div>
 
@@ -792,7 +818,7 @@ async function vista3d(id, f) {
     $("v3").hidden = false; $("bk").hidden = true; rx = -6; ry = -28; ang();
   } else {
     ivDoc = doc; ivN = 1; $("iv").hidden = false;
-    $("b3").style.setProperty("--d", Math.min(70, Math.max(12, 8 + doc.numPages * .9)) + "px");
+    grosor();
     await ivShow();
   }
   return { n: doc.numPages, mm };
@@ -829,6 +855,11 @@ window.detalle = i => {
   $("modal").firstElementChild.classList.remove("wide");
   $("ma").hidden = true; $("modal").hidden = false; $("mx").focus();
 };
+const GR = [1.15, 1, 1.25, .6, 1.05, 1.2, 1.2, 1.1];
+function grosor() {
+  const base = ivDoc ? Math.min(70, Math.max(12, 8 + ivDoc.numPages * .9)) : 14;
+  $("b3").style.setProperty("--d", Math.round(Math.max(6, base * (GR[$("bind").selectedIndex] || 1))) + "px");
+}
 window.calc = () => {
   const [fin, clase] = $("fin").value.split("|");
   $("qty2").hidden = $("qty").value !== "otra"; $("qty2").placeholder = tr("Escribe la cantidad");
@@ -842,7 +873,7 @@ window.calc = () => {
   $("pt").textContent = mon + " " + fmt(total * tc);
   if (q < 1) { $("pu").textContent = "—"; $("pt").textContent = "—"; }
   const b = $("bind"), bk = $("bk");
-  $("b3").dataset.k = clase + (b.selectedIndex == 1 ? " soft" : b.selectedIndex == 2 ? " ring" : ""); bk.className = "book " + clase + (b.selectedIndex == 1 ? " soft" : b.selectedIndex == 2 ? " ring" : "");
+  const bc = ["hard", "soft", "ring", "saddle", "soft flaps", "wireo", "hard jacket", "sewn"][b.selectedIndex] || ""; $("b3").dataset.k = clase + " " + bc; bk.className = "book " + clase + " " + bc; grosor();
   $("res").textContent = b.options[b.selectedIndex].text + " · " + q + " " + tr("ejemplares");
   const sv = [...document.querySelectorAll(".sv:checked")].map(c => c.parentElement.textContent.trim());
   document.querySelectorAll(".cfgres").forEach(e => e.textContent = [b.options[b.selectedIndex].text, $("fin").selectedOptions[0].text, ...sv].join(" · "));
@@ -965,8 +996,8 @@ function pedNuevo(det) {
 }
 /* ---------- Ventanitas de ayuda (explican cada opción) ---------- */
 const HELP = {
-  bind: { d: "Es la forma en que se arma y se pega tu libro.", o: ["Cubierta rígida y resistente. Es la más elegante.", "Cubierta flexible de cartulina. Es liviana y más económica.", "Las hojas van sujetas con un aro en espiral y el libro se abre plano.", "Pocas hojas grapadas al centro, como una revista."] },
-  fin: { d: "Es el toque final que se le da a la tapa.", o: ["Una capa suave sin brillo. Se siente aterciopelada.", "Una capa lustrosa que hace resaltar los colores.", "Tapa mate con letras o dibujos dorados con efecto metálico.", "Tapa mate con partes en relieve que se sienten al tocar."] },
+  bind: { d: "Es la forma en que se arma y se pega tu libro.", o: ["Cubierta rígida y resistente. Es la más elegante.", "Cubierta flexible de cartulina. Es liviana y más económica.", "Las hojas van sujetas con un aro en espiral y el libro se abre plano.", "Pocas hojas grapadas al centro, como una revista.", "Tapa blanda con dos pestañas que se doblan hacia adentro. Se ve más fina y protege los bordes.", "Doble aro de metal. El libro se abre plano y las hojas giran sin trabarse.", "Tapa dura con una funda de papel impresa por encima. Es la más vistosa para regalo.", "Las hojas se cosen con hilo antes de pegarse. Dura más y no se despega."] },
+  fin: { d: "Es el toque final que se le da a la tapa.", o: ["Una capa suave sin brillo. Se siente aterciopelada.", "Una capa lustrosa que hace resaltar los colores.", "Tapa mate con letras o dibujos dorados con efecto metálico.", "Tapa mate con partes en relieve que se sienten al tocar.", "Capa muy suave, como terciopelo. Se siente premium y no deja huellas.", "Brillo solo en partes del diseño, como el título. El resto queda mate.", "Tapa mate con letras o dibujos plateados con efecto metálico."] },
   qty: { d: "Cuántos libros quieres imprimir. Mientras más pides, menos pagas por cada uno.", o: ["Tirada pequeña: cada libro sale un poco más caro.", "Es el precio base.", "Cada libro sale 10% más barato.", "Cada libro sale 20% más barato.", "Escribe tú la cantidad que quieras."] },
   cur: { d: "La moneda en la que ves los precios.", o: ["Dólares de Estados Unidos.", "Pesos colombianos.", "Soles peruanos."] },
   inc: { d: "Quién se encarga del transporte de tus libros y hasta dónde.", o: ["Qillqa te entrega los libros en Lima. Desde ahí, tú pagas y organizas el transporte.", "Qillqa lleva los libros hasta tu destino en Colombia. Los impuestos de entrada los pagas tú."] },
@@ -1172,11 +1203,18 @@ const ROWS = [
 ["Cubierta flexible de cartulina. Es liviana y más económica.", "Flexible card cover. Light and cheaper.", "Capa flexível de cartolina. Leve e mais econômica.", "Couverture souple en carton. Légère et moins chère."],
 ["Las hojas van sujetas con un aro en espiral y el libro se abre plano.", "Pages are held by a spiral ring and the book opens flat.", "As folhas são presas por uma espiral e o livro abre plano.", "Les pages sont tenues par une spirale et le livre s’ouvre à plat."],
 ["Pocas hojas grapadas al centro, como una revista.", "A few pages stapled in the middle, like a magazine.", "Poucas folhas grampeadas no centro, como uma revista.", "Quelques pages agrafées au centre, comme un magazine."],
+["Tapa blanda con dos pestañas que se doblan hacia adentro. Se ve más fina y protege los bordes.","Softcover with two inner folding flaps. Looks more refined and protects the edges.","Capa mole com duas orelhas dobradas para dentro. Aspecto mais refinado e protege as bordas.","Couverture souple avec deux rabats repliés vers l’intérieur. Plus soignée, elle protège les bords."],
+["Doble aro de metal. El libro se abre plano y las hojas giran sin trabarse.","Double metal loop. The book lies flat and pages turn smoothly.","Duplo aro de metal. O livro abre plano e as páginas viram sem travar.","Double boucle métallique. Le livre s’ouvre à plat et les pages tournent facilement."],
+["Tapa dura con una funda de papel impresa por encima. Es la más vistosa para regalo.","Hardcover wrapped in a printed paper cover. The showiest option for gifts.","Capa dura com sobrecapa de papel impressa. A mais vistosa para presente.","Couverture rigide recouverte d’une jaquette imprimée. La plus élégante pour offrir."],
+["Las hojas se cosen con hilo antes de pegarse. Dura más y no se despega.","Pages are sewn with thread before gluing. Lasts longer and does not come apart.","As folhas são costuradas com fio antes de coladas. Dura mais e não se solta.","Les pages sont cousues au fil avant d’être collées. Plus durable, elle ne se détache pas."],
 ["Es el toque final que se le da a la tapa.", "The finishing touch given to the cover.", "É o toque final dado à capa.", "La touche finale donnée à la couverture."],
 ["Una capa suave sin brillo. Se siente aterciopelada.", "A soft, non-shiny layer. Feels velvety.", "Uma camada suave, sem brilho. Toque aveludado.", "Une couche douce sans brillance. Toucher velouté."],
 ["Una capa lustrosa que hace resaltar los colores.", "A glossy layer that makes colors pop.", "Uma camada brilhante que realça as cores.", "Une couche brillante qui fait ressortir les couleurs."],
 ["Tapa mate con letras o dibujos dorados con efecto metálico.", "Matte cover with gold metallic letters or drawings.", "Capa fosca com letras ou desenhos dourados metálicos.", "Couverture mate avec lettres ou dessins dorés métalliques."],
 ["Tapa mate con partes en relieve que se sienten al tocar.", "Matte cover with raised parts you can feel by touch.", "Capa fosca com partes em relevo que se sentem ao toque.", "Couverture mate avec des parties en relief que l’on sent au toucher."],
+["Capa muy suave, como terciopelo. Se siente premium y no deja huellas.","Very soft layer, like velvet. Feels premium and resists fingerprints.","Camada muito macia, como veludo. Toque premium e sem marcas de dedos.","Couche très douce, comme du velours. Toucher premium, sans traces de doigts."],
+["Brillo solo en partes del diseño, como el título. El resto queda mate.","Shine only on parts of the design, like the title. The rest stays matte.","Brilho só em partes do desenho, como o título. O resto fica fosco.","Brillance uniquement sur certaines parties, comme le titre. Le reste reste mat."],
+["Tapa mate con letras o dibujos plateados con efecto metálico.","Matte cover with silver metallic letters or drawings.","Capa fosca com letras ou desenhos prateados metálicos.","Couverture mate avec lettres ou dessins argentés métalliques."],
 ["Cuántos libros quieres imprimir. Mientras más pides, menos pagas por cada uno.", "How many books you want to print. The more you order, the less each one costs.", "Quantos livros você quer imprimir. Quanto mais pede, menos paga por cada um.", "Combien de livres vous voulez imprimer. Plus vous en commandez, moins chacun coûte."],
 ["Tirada pequeña: cada libro sale un poco más caro.", "Small run: each book costs a bit more.", "Tiragem pequena: cada livro sai um pouco mais caro.", "Petit tirage : chaque livre coûte un peu plus."],
 ["Es el precio base.", "This is the base price.", "É o preço base.", "C’est le prix de base."],
@@ -1282,11 +1320,18 @@ const ROWS = [
 ["Tapa blanda","Softcover","Capa mole","Couverture souple"],
 ["Anillado","Spiral-bound","Espiral","Reliure spirale"],
 ["Cuadernillo","Booklet","Caderninho","Cahier"],
+["Tapa blanda con solapas","Softcover with flaps","Capa mole com orelhas","Couverture souple à rabats"],
+["Wire-O (doble espiral)","Wire-O (double loop)","Wire-O (espiral duplo)","Wire-O (double boucle)"],
+["Tapa dura con sobrecubierta","Hardcover with dust jacket","Capa dura com sobrecapa","Couverture rigide avec jaquette"],
+["Lomo cosido","Sewn binding","Lombada costurada","Dos cousu"],
 ["Acabado","Finish","Acabamento","Finition"],
 ["Laminado mate","Matte lamination","Laminação fosca","Pelliculage mat"],
 ["Laminado brillo","Gloss lamination","Laminação brilhante","Pelliculage brillant"],
 ["Laminado mate + hot stamping dorado","Matte lamination + gold hot stamping","Laminação fosca + hot stamping dourado","Pelliculage mat + dorure à chaud"],
 ["Laminado mate + repujado","Matte lamination + embossing","Laminação fosca + relevo","Pelliculage mat + gaufrage"],
+["Laminado soft touch","Soft-touch lamination","Laminação soft touch","Pelliculage soft touch"],
+["Barniz UV selectivo","Spot UV varnish","Verniz UV localizado","Vernis UV sélectif"],
+["Laminado mate + hot stamping plateado","Matte lamination + silver hot stamping","Laminação fosca + hot stamping prateado","Pelliculage mat + dorure à chaud argentée"],
 ["Papel con certificación PEFC (bosques gestionados).","PEFC-certified paper (managed forests).","Papel com certificação PEFC (florestas manejadas).","Papier certifié PEFC (forêts gérées durablement)."],
 ["3. Servicios editoriales","3. Editorial services","3. Serviços editoriais","3. Services éditoriaux"],
 ["Diseño de portada (USD 150)","Cover design (USD 150)","Design de capa (USD 150)","Création de couverture (150 USD)"],
