@@ -119,6 +119,13 @@ footer a{color:inherit;text-decoration:none}
 @media(max-width:760px){.split{flex-direction:column;height:auto}.panel{min-height:48vh}.intro{grid-template-columns:1fr;min-height:auto}}
 .logo{display:inline-block}
 [hidden]{display:none!important}
+body:not(.auth) #opts,body:not(.auth) #cfg,body:not(.auth) #cot{display:none!important}
+body.auth #gate{display:none!important}
+body:not(.auth) #acct{display:none!important}
+#gate .box{max-width:420px}
+#acct{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;font-size:.9rem;color:var(--mut)}
+#acct button{background:none;border:1px solid var(--line);color:var(--ink);padding:6px 12px;border-radius:6px;cursor:pointer;font:inherit}
+#amsg{color:#b3261e;min-height:1.2em;font-size:.9rem;margin-top:8px}
 
 #modal{position:fixed;inset:0;z-index:30;background:rgba(15,26,48,.72);display:flex;align-items:center;justify-content:center;padding:18px}
 #modal .box{background:var(--card);color:var(--ink);border-radius:12px;max-width:560px;width:100%;max-height:86vh;overflow:auto;padding:26px;border-top:5px solid var(--acc);position:relative}
@@ -251,6 +258,20 @@ footer a{color:inherit;text-decoration:none}
     <h1>Tu libro completo, desde un solo lugar</h1>
     <p>Diseño, trámites, impresión y envío. Una editorial peruana con 49 años de trayectoria, certificada ISO 9001, ISO 27001, BRCGS y PEFC.</p>
   </section>
+
+  <section class="card" id="gate">
+    <h2 id="gt">Crea tu cuenta para continuar</h2>
+    <p class="note">Regístrate o inicia sesión para configurar y cotizar tu libro.</p>
+    <div class="box">
+      <label>Correo<input type="email" id="ae" autocomplete="email"></label>
+      <label>Contraseña<input type="password" id="ap" autocomplete="new-password"></label>
+      <div id="amsg" role="alert"></div>
+      <button class="go" id="abtn" onclick="authGo()">Crear cuenta</button>
+      <button class="go" id="asw" style="background:none;border:1px solid var(--line);color:var(--ink)" onclick="authSwitch()">Ya tengo cuenta</button>
+    </div>
+  </section>
+
+  <div id="acct"><span id="aem"></span><button onclick="authOut()">Cerrar sesión</button></div>
 
   <div class="opts" id="opts">
     <button class="opt on" id="o-cfg" aria-pressed="true" onclick="modo('cfg')"><b>Configura tu libro</b><span>Diseña tu producto: archivos, encuadernación, acabado y servicios.</span></button>
@@ -539,7 +560,7 @@ const CFG = {
 /* ================================================================================================ */
 
 const V = "https://www.gstatic.com/firebasejs/10.12.2/";
-let db = null, fs = null;
+let db = null, fs = null, au = null, auth = null, regMode = true;
 const demo = { cotizaciones: [], pedidos: [] };
 const PASS = {
   "HC-2027-0001": { sello: "Sealed · not opened", origen: "Ethical cultural origin (Law 27811)", ruta: "Lima → New York", humedad: 48, choque: 0, abierto: false }
@@ -550,9 +571,45 @@ async function initFB() {
   try {
     const app = await import(V + "firebase-app.js");
     fs = await import(V + "firebase-firestore.js");
-    db = fs.getFirestore(app.initializeApp(CFG));
-  } catch (e) { db = null; }
+    const fbApp = app.initializeApp(CFG);
+    db = fs.getFirestore(fbApp);
+    au = await import(V + "firebase-auth.js");
+    auth = au.getAuth(fbApp);
+    au.onAuthStateChanged(auth, u => {
+      document.body.classList.toggle("auth", !!u);
+      $("aem").textContent = u ? u.email : "";
+      if (u && $("qe") && !$("qe").value) $("qe").value = u.email;
+    });
+  } catch (e) { db = null; auth = null; }
 }
+window.authSwitch = () => {
+  regMode = !regMode;
+  $("gt").textContent = tr(regMode ? "Crea tu cuenta para continuar" : "Inicia sesión para continuar");
+  $("abtn").textContent = tr(regMode ? "Crear cuenta" : "Iniciar sesión");
+  $("asw").textContent = tr(regMode ? "Ya tengo cuenta" : "Quiero crear una cuenta");
+  $("ap").autocomplete = regMode ? "new-password" : "current-password";
+  $("amsg").textContent = "";
+};
+window.authGo = async () => {
+  const m = $("amsg"); m.textContent = "";
+  const e = $("ae").value.trim(), p = $("ap").value;
+  if (!e || !p) { m.textContent = tr("Escribe tu correo y contraseña."); return; }
+  if (!auth) { m.textContent = tr("No se pudo conectar. Intenta de nuevo más tarde."); return; }
+  try {
+    await (regMode ? au.createUserWithEmailAndPassword(auth, e, p) : au.signInWithEmailAndPassword(auth, e, p));
+    $("ap").value = "";
+  } catch (x) {
+    const c = x.code || "";
+    m.textContent = tr(
+      c === "auth/email-already-in-use" ? "Ese correo ya tiene una cuenta. Inicia sesión." :
+      c === "auth/weak-password" ? "La contraseña debe tener al menos 6 caracteres." :
+      c === "auth/invalid-email" ? "El correo no es válido." :
+      c === "auth/operation-not-allowed" ? "El registro con correo aún no está activado." :
+      (c === "auth/invalid-credential" || c === "auth/wrong-password" || c === "auth/user-not-found") ? "Correo o contraseña incorrectos." :
+      "No se pudo completar. Intenta de nuevo.");
+  }
+};
+window.authOut = () => { if (auth) au.signOut(auth); };
 async function guardar(col, data) {
   data.fecha = new Date().toISOString();
   try { if (db) { await fs.addDoc(fs.collection(db, col), data); return; } } catch (e) { toast("No se pudo guardar en Firebase. Revisa las reglas."); }
@@ -778,6 +835,23 @@ document.querySelectorAll("#foot .trust .bd").forEach((el, i) => {
 
 /* ---------- Idiomas: es · en · pt · fr (filas: [español, English, Português, Français]) ---------- */
 const ROWS = [
+["Crea tu cuenta para continuar","Create your account to continue","Crie sua conta para continuar","Créez votre compte pour continuer"],
+["Inicia sesión para continuar","Sign in to continue","Entre para continuar","Connectez-vous pour continuer"],
+["Regístrate o inicia sesión para configurar y cotizar tu libro.","Sign up or sign in to configure and quote your book.","Cadastre-se ou entre para configurar e cotar seu livro.","Inscrivez-vous ou connectez-vous pour configurer et chiffrer votre livre."],
+["Contraseña","Password","Senha","Mot de passe"],
+["Crear cuenta","Create account","Criar conta","Créer un compte"],
+["Ya tengo cuenta","I already have an account","Já tenho conta","J’ai déjà un compte"],
+["Quiero crear una cuenta","I want to create an account","Quero criar uma conta","Je veux créer un compte"],
+["Iniciar sesión","Sign in","Entrar","Se connecter"],
+["Cerrar sesión","Sign out","Sair","Se déconnecter"],
+["Escribe tu correo y contraseña.","Enter your email and password.","Digite seu e-mail e senha.","Saisissez votre e-mail et mot de passe."],
+["No se pudo conectar. Intenta de nuevo más tarde.","Could not connect. Please try again later.","Não foi possível conectar. Tente novamente mais tarde.","Connexion impossible. Réessayez plus tard."],
+["Ese correo ya tiene una cuenta. Inicia sesión.","That email already has an account. Sign in.","Esse e-mail já tem conta. Entre.","Cet e-mail a déjà un compte. Connectez-vous."],
+["La contraseña debe tener al menos 6 caracteres.","Password must be at least 6 characters.","A senha deve ter pelo menos 6 caracteres.","Le mot de passe doit contenir au moins 6 caractères."],
+["El correo no es válido.","The email is not valid.","O e-mail não é válido.","L’e-mail n’est pas valide."],
+["El registro con correo aún no está activado.","Email sign-up is not enabled yet.","O cadastro por e-mail ainda não está ativado.","L’inscription par e-mail n’est pas encore activée."],
+["Correo o contraseña incorrectos.","Wrong email or password.","E-mail ou senha incorretos.","E-mail ou mot de passe incorrect."],
+["No se pudo completar. Intenta de nuevo.","Could not complete. Please try again.","Não foi possível concluir. Tente novamente.","Impossible de terminer. Réessayez."],
 ["Cotiza tu libro", "Quote your book", "Cote seu livro", "Chiffrez votre livre"],
 ["Diseña tu producto: archivos, encuadernación, acabado y servicios.", "Design your product: files, binding, finish and services.", "Desenhe seu produto: arquivos, encadernação, acabamento e serviços.", "Concevez votre produit : fichiers, reliure, finition et services."],
 ["Calcula el precio según cantidad, moneda, entrega y forma de pago.", "Get the price by quantity, currency, delivery and payment method.", "Calcule o preço por quantidade, moeda, entrega e pagamento.", "Calculez le prix selon quantité, devise, livraison et paiement."],
