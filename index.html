@@ -122,6 +122,34 @@ footer a{color:inherit;text-decoration:none}
 body:not(.auth) #opts,body:not(.auth) #cfg,body:not(.auth) #cot{display:none!important}
 body.auth #gate{display:none!important}
 body:not(.auth) #acct{display:none!important}
+body.auth #listos{display:none!important}
+body:not(.auth) #ped{display:none!important}
+#pinfo{margin:6px 0 0}
+#trk{overflow-x:auto;margin:10px 0 4px}
+#trk svg{width:100%;min-width:560px;height:auto;display:block}
+#trk .nd{cursor:pointer;outline:none}
+#trk .nd circle.c{fill:var(--card);stroke:var(--line);stroke-width:2.5;transition:fill .6s,stroke .6s}
+#trk .nd .ic{fill:none;stroke:var(--mut);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:stroke .6s}
+#trk .nd text{font:600 13px "Plus Jakarta Sans","Segoe UI",sans-serif;fill:var(--mut);text-anchor:middle;transition:fill .6s}
+#trk .nd.done circle.c{fill:var(--main);stroke:var(--main)}
+#trk .nd.done .ic{stroke:#fff}
+#trk .nd.cur circle.c{fill:var(--acc);stroke:var(--acc)}
+#trk .nd.cur .ic{stroke:var(--ink)}
+#trk .nd.done text,#trk .nd.cur text{fill:var(--ink)}
+#trk .nd:hover circle.c,#trk .nd:focus-visible circle.c{stroke:var(--acc)}
+#trk .nd.sel text{text-decoration:underline}
+#trk .ring{fill:none;stroke:var(--acc);stroke-width:3;opacity:0;transform-box:fill-box;transform-origin:center}
+#trk .nd.cur .ring{animation:pring 1.8s ease-out infinite}
+@keyframes pring{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.7);opacity:0}}
+#trk .pl{transform-box:fill-box;transform-origin:left center;transition:transform 1s ease}
+#tk{transition:transform 1s ease}
+#tk .bob{animation:bob .6s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-2px)}}
+#tk .wh{transform-box:fill-box;transform-origin:center;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#pbar{transition:width 1s ease}
+.pstep{background:var(--bg);border-left:4px solid var(--acc);border-radius:6px;padding:10px 14px;margin:12px 0;min-height:2.6em}
+.pstep b{display:block}
 #gate .box{max-width:420px}
 #acct{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;font-size:.9rem;color:var(--mut)}
 #acct button{background:none;border:1px solid var(--line);color:var(--ink);padding:6px 12px;border-radius:6px;cursor:pointer;font:inherit}
@@ -424,11 +452,14 @@ body:not(.auth) #acct{display:none!important}
     </div>
   </section>
 
-  <section class="card">
-    <h2>Mi cuenta · Global Books S.A.</h2>
-    <p><b>Pedido QE-2026-0543</b> · 1,000 ejemplares, tapa dura A5 · <b>En producción</b></p>
-    <div class="bar"><i style="width:70%"></i></div>
-    <p class="note">Entrega estimada: 18/12/2026</p>
+  <section class="card" id="ped">
+    <h2>Mi último pedido</h2>
+    <p id="pinfo"><b id="pcod"></b> · <span id="pdet"></span> · <b id="pest"></b></p>
+    <div id="trk"></div>
+    <div class="bar"><i id="pbar" style="width:0"></i></div>
+    <p class="note" id="pent"></p>
+    <div class="pstep" id="pstep" aria-live="polite"></div>
+    <button class="go alt" style="background:none;border:1px solid var(--line);color:var(--ink)" onclick="pedSim()">Simular siguiente etapa</button>
     <h3>Mis cotizaciones</h3>
     <table><thead><tr><th>Fecha</th><th>Detalle</th><th>Total</th></tr></thead><tbody id="hist"><tr><td colspan="3">Aún no hay cotizaciones.</td></tr></tbody></table>
   </section>
@@ -579,6 +610,7 @@ async function initFB() {
       document.body.classList.toggle("auth", !!u);
       $("aem").textContent = u ? u.email : "";
       if (u && $("qe") && !$("qe").value) $("qe").value = u.email;
+      if (u) pedLoad();
     });
   } catch (e) { db = null; auth = null; }
 }
@@ -702,6 +734,7 @@ window.cotizar = async () => {
   const c = { ...ultimo, cliente: n, correo: m };
   await guardar("cotizaciones", c);
   anotar(c);
+  pedNuevo(c.detalle);
   toast("Cotización enviada. Un asesor te escribirá pronto.");
 };
 window.asesor = async () => {
@@ -714,6 +747,72 @@ window.asesor = async () => {
 function historial() {
   if (!mias.length) return;
   $("hist").innerHTML = mias.map(c => "<tr><td>" + new Date(c.fecha).toLocaleDateString("es-PE") + "</td><td>" + esc(c.detalle) + "</td><td>" + esc(c.total) + "</td></tr>").join("");
+}
+/* ---------- Mi último pedido (dibujos animados del estado) ---------- */
+const PST = [
+  { n: "Recibido", e: "Recibido", d: "Recibimos tus archivos y datos. Revisamos páginas, medidas y sangrado.", ic: '<path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4"/><path d="M9.5 14l2 2 3.5-4"/>' },
+  { n: "Diseño", e: "En diseño", d: "Ajustamos diagramación y carátula, y te enviamos una prueba para aprobar.", ic: '<path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/>' },
+  { n: "Impresión", e: "En producción", d: "Tu libro está en prensa: se imprimen los interiores y la carátula.", ic: '<path d="M7 9V3h10v6"/><path d="M7 17H5v-6h14v6h-2"/><path d="M7 14h10v7H7z"/>' },
+  { n: "Acabado", e: "En producción", d: "Encuadernación, laminado y control de calidad de cada ejemplar.", ic: '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>' },
+  { n: "Envío", e: "En camino", d: "Tu pedido salió de Lima con el Incoterm acordado.", ic: '<path d="M2 7h11v9H2z"/><path d="M13 10h4l3 3v3h-7z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>' },
+  { n: "Entregado", e: "Entregado", d: "Pedido entregado. Gracias por confiar en Qillqa Ediciones.", ic: '<path d="M3 8l9-5 9 5v10l-9 5-9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v10"/>' }
+];
+const PED0 = { cod: "QE-2026-0543", det: "1,000 ejemplares, tapa dura A5", pct: 70, ent: "18/12/2026" };
+let ped = { ...PED0 }, pedSel = null, pedBuilt = false;
+const px = pct => 60 + pct / 100 * 600;
+function pedBuild() {
+  let s = '<svg viewBox="0 0 720 150" role="img" aria-label="Estado del pedido"><rect x="60" y="67" width="600" height="6" rx="3" fill="var(--line)"/>' +
+    '<rect id="pl" class="pl" x="60" y="67" width="600" height="6" rx="3" fill="var(--acc)" style="transform:scaleX(0)"/>';
+  PST.forEach((st, i) => {
+    const x = px(i * 20);
+    s += '<g class="nd" data-i="' + i + '" tabindex="0" role="button" aria-label="' + st.n + '"><circle class="ring" cx="' + x + '" cy="70" r="26"/><circle class="c" cx="' + x + '" cy="70" r="26"/>' +
+      '<g class="ic" transform="translate(' + (x - 12) + ' 58)">' + st.ic + '</g><text x="' + x + '" y="118">' + st.n + '</text></g>';
+  });
+  s += '<g id="tk" style="transform:translateX(42px)"><g class="bob"><rect x="0" y="6" width="22" height="14" rx="2" fill="var(--main)"/><path d="M22 10h8l5 5v5H22z" fill="var(--acc)"/>' +
+    '<g class="wh"><circle cx="8" cy="22" r="3.6" fill="var(--ink)"/><path d="M8 19v6M5 22h6" stroke="#fff" stroke-width="1"/></g>' +
+    '<g class="wh"><circle cx="28" cy="22" r="3.6" fill="var(--ink)"/><path d="M28 19v6M25 22h6" stroke="#fff" stroke-width="1"/></g></g></g></svg>';
+  $("trk").innerHTML = s;
+  $("trk").querySelectorAll(".nd").forEach(g => {
+    const go = () => { pedSel = +g.dataset.i; pedUpdate(); };
+    g.onclick = go; g.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } };
+  });
+  pedBuilt = true;
+}
+function pedUpdate() {
+  if (!pedBuilt) pedBuild();
+  const cur = Math.min(5, Math.floor(ped.pct / 20)), sel = pedSel ?? cur;
+  $("pcod").textContent = tr("Pedido") + " " + ped.cod;
+  $("pdet").textContent = tr(ped.det);
+  $("pest").textContent = tr(PST[cur].e);
+  $("pbar").style.width = ped.pct + "%";
+  $("pent").textContent = tr("Entrega estimada:") + " " + ped.ent + " · " + ped.pct + "%";
+  $("pl").style.transform = "scaleX(" + ped.pct / 100 + ")";
+  $("tk").style.transform = "translateX(" + (px(ped.pct) - 17) + "px)";
+  $("trk").querySelectorAll(".nd").forEach(g => {
+    const i = +g.dataset.i, fin = ped.pct >= 100;
+    g.classList.toggle("done", i < cur || fin);
+    g.classList.toggle("cur", i === cur && !fin);
+    g.classList.toggle("sel", i === sel);
+  });
+  $("pstep").innerHTML = "<b>" + esc(tr(PST[sel].n)) + "</b>" + esc(tr(PST[sel].d));
+}
+window.pedSim = () => {
+  const cur = Math.min(5, Math.floor(ped.pct / 20));
+  ped = { ...ped, pct: cur >= 5 ? 10 : cur === 4 ? 100 : (cur + 1) * 20 + 10 };
+  pedSel = null; pedUpdate();
+};
+function pedKey() { return "qe-ped-" + (auth && auth.currentUser ? auth.currentUser.uid : "anon"); }
+function pedLoad() {
+  ped = { ...PED0 }; pedSel = null;
+  try { const s = JSON.parse(localStorage.getItem(pedKey())); if (s && s.cod) ped = s; } catch (e) {}
+  pedUpdate();
+}
+function pedNuevo(det) {
+  const f = new Date(); f.setDate(f.getDate() + 30);
+  ped = { cod: "QE-2026-" + String(Math.floor(Math.random() * 9000) + 1000), det, pct: 10, ent: f.toLocaleDateString("es-PE") };
+  pedSel = null;
+  try { localStorage.setItem(pedKey(), JSON.stringify(ped)); } catch (e) {}
+  pedUpdate();
 }
 function esc(s) { return String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
 
@@ -835,6 +934,24 @@ document.querySelectorAll("#foot .trust .bd").forEach((el, i) => {
 
 /* ---------- Idiomas: es · en · pt · fr (filas: [español, English, Português, Français]) ---------- */
 const ROWS = [
+["Mi último pedido","My latest order","Meu último pedido","Ma dernière commande"],
+["Entrega estimada:","Estimated delivery:","Entrega estimada:","Livraison estimée :"],
+["1,000 ejemplares, tapa dura A5","1,000 copies, A5 hardcover","1.000 exemplares, capa dura A5","1 000 exemplaires, couverture rigide A5"],
+["Simular siguiente etapa","Simulate next stage","Simular próxima etapa","Simuler l’étape suivante"],
+["Recibido","Received","Recebido","Reçu"],
+["Diseño","Design","Design","Conception"],
+["Impresión","Printing","Impressão","Impression"],
+["Acabado","Finishing","Acabamento","Finition"],
+["Envío","Shipping","Envio","Expédition"],
+["En diseño","In design","Em design","En conception"],
+["En producción","In production","Em produção","En production"],
+["En camino","On its way","A caminho","En route"],
+["Recibimos tus archivos y datos. Revisamos páginas, medidas y sangrado.","We received your files and details. We check pages, size and bleed.","Recebemos seus arquivos e dados. Verificamos páginas, medidas e sangria.","Nous avons reçu vos fichiers et données. Nous vérifions pages, format et fonds perdus."],
+["Ajustamos diagramación y carátula, y te enviamos una prueba para aprobar.","We adjust layout and cover, and send you a proof to approve.","Ajustamos diagramação e capa, e enviamos uma prova para aprovação.","Nous ajustons la mise en page et la couverture, puis vous envoyons une épreuve à valider."],
+["Tu libro está en prensa: se imprimen los interiores y la carátula.","Your book is on press: interiors and cover are being printed.","Seu livro está na gráfica: miolo e capa estão sendo impressos.","Votre livre est sous presse : intérieur et couverture sont imprimés."],
+["Encuadernación, laminado y control de calidad de cada ejemplar.","Binding, lamination and quality control of every copy.","Encadernação, laminação e controle de qualidade de cada exemplar.","Reliure, pelliculage et contrôle qualité de chaque exemplaire."],
+["Tu pedido salió de Lima con el Incoterm acordado.","Your order left Lima under the agreed Incoterm.","Seu pedido saiu de Lima com o Incoterm combinado.","Votre commande a quitté Lima selon l’Incoterm convenu."],
+["Pedido entregado. Gracias por confiar en Qillqa Ediciones.","Order delivered. Thank you for trusting Qillqa Ediciones.","Pedido entregue. Obrigado por confiar na Qillqa Ediciones.","Commande livrée. Merci de faire confiance à Qillqa Ediciones."],
 ["Crea tu cuenta para continuar","Create your account to continue","Crie sua conta para continuar","Créez votre compte pour continuer"],
 ["Inicia sesión para continuar","Sign in to continue","Entre para continuar","Connectez-vous pour continuer"],
 ["Regístrate o inicia sesión para configurar y cotizar tu libro.","Sign up or sign in to configure and quote your book.","Cadastre-se ou entre para configurar e cotar seu livro.","Inscrivez-vous ou connectez-vous pour configurer et chiffrer votre livre."],
@@ -1002,7 +1119,7 @@ window.setLang = l => {
   if (!(l in IDX)) l = "es";
   LANG = l; $("lang").value = l; document.documentElement.lang = l;
   try { localStorage.setItem("qe-lang", l); } catch (e) {}
-  applyLang(); calc();
+  pedUpdate(); applyLang(); calc();
   const f = $("fab"); if (!f.hidden) f.textContent = tr(cur === "books" ? "Ir a Habla Causa" : "Go to Qillqa Books");
 };
 
