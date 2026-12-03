@@ -54,11 +54,39 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 table{width:100%;border-collapse:collapse;font-size:.92rem}
 td,th{padding:7px;border-bottom:1px solid var(--line);text-align:left}
 #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--main);color:#fff;padding:12px 20px;border-radius:8px;display:none;z-index:9;max-width:90%}
-footer{text-align:center;padding:26px 16px;border-top:1px solid var(--line);color:var(--mut);font-size:.9rem}
-.seal{display:inline-block;border:2px solid var(--mut);padding:4px 12px;border-radius:6px;margin:6px;font-weight:700}
+footer{margin-top:50px}
+footer a{color:inherit;text-decoration:none}
+.trust{background:var(--card);border-top:1px solid var(--line)}
+.trust .in,.fmain,.pay,.fbar{max-width:1100px;margin:0 auto;padding-left:20px;padding-right:20px}
+.trust .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:22px;padding-top:26px;padding-bottom:26px}
+.mplogo{height:54px}
+.bd{display:flex;align-items:center;gap:10px}
+.bd svg{width:34px;height:34px;color:var(--main);flex:none}
+.bd b{display:block}
+.bd span{font-size:.82rem;color:var(--mut)}
+.fdark{background:#0f1a30;color:#b8c2d8;font-size:.92rem}
+.fmain{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1.2fr;gap:30px;padding-top:46px;padding-bottom:30px}
+.fmain h4{color:#fff;margin:0 0 12px;font:700 1rem "Fraunces",Georgia,serif}
+.fmain a,.fmain p{display:block;margin:7px 0}
+.fmain a:hover{color:var(--acc)}
+.fmain .logo{color:#fff;display:inline-block}
+.soc{display:flex;gap:10px;margin-top:14px}
+.fmain .soc a{width:38px;height:38px;border:1px solid #3a4968;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;margin:0}
+.soc svg{width:18px;height:18px}
+.pay{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding-top:20px;padding-bottom:20px;border-top:1px solid #26344f}
+.pay span{display:inline-block;border:1px solid #3a4968;border-radius:6px;padding:4px 10px;margin:3px 4px 3px 0;font-weight:700;font-size:.78rem;color:#dfe5f2}
+.lib{display:flex;align-items:center;gap:10px;background:#fff;color:#17213a!important;border-radius:8px;padding:8px 14px;font-weight:700;font-size:.8rem;line-height:1.2}
+.lib svg{width:30px;height:30px;color:#c0392b}
+.fbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-top:18px;padding-bottom:26px;border-top:1px solid #26344f;font-size:.82rem}
+.fbar a{margin-left:14px}
+.mp{display:flex;align-items:center;gap:12px;margin-top:22px;color:var(--mut);font-size:.9rem}
+.mp img{height:40px}
+.mpill{display:block;background:#fff;padding:8px 16px;border-radius:30px;height:50px;margin-bottom:16px}
+@media(max-width:900px){.fmain{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.fmain{grid-template-columns:1fr}}
 :root{--ib:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%2314284a'/%3E%3Crect x='30' y='130' width='34' height='170' fill='%231f4a85'/%3E%3Crect x='68' y='90' width='30' height='210' fill='%23d9a441'/%3E%3Crect x='102' y='150' width='40' height='150' fill='%23274f7a'/%3E%3Crect x='146' y='105' width='28' height='195' fill='%23b8862f'/%3E%3Crect x='178' y='135' width='36' height='165' fill='%232a5d9f'/%3E%3Crect x='218' y='80' width='32' height='220' fill='%23e8c36a'/%3E%3Crect x='254' y='155' width='38' height='145' fill='%231f4a85'/%3E%3Crect x='296' y='115' width='30' height='185' fill='%23d9a441'/%3E%3Crect x='330' y='140' width='40' height='160' fill='%23274f7a'/%3E%3C/svg%3E");--ih:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84'%3E%3Crect width='84' height='84' fill='%232a1d2c'/%3E%3Cpath d='M42 8l34 34-34 34L8 42z M42 24l18 18-18 18-18-18z' fill='none' stroke='%23d9a441' stroke-width='2.5' opacity='.5'/%3E%3Ccircle cx='42' cy='42' r='4' fill='%23a9533a'/%3E%3C/svg%3E")}
-.pb,.hb{background-color:#14284a;background-image:url(fondo-books.jpg),var(--ib);background-size:cover,cover;background-position:center,center bottom;background-repeat:no-repeat}
-.ph,.hh{background-color:#2a1d2c;background-image:url(fondo-habla.jpg),var(--ih);background-size:cover,84px;background-position:center;background-repeat:no-repeat,repeat}
+.pb,.hb{background-color:#14284a;background-image:url(qillqa-books.jpg),var(--ib);background-size:cover,cover;background-position:center,center bottom;background-repeat:no-repeat}
+.ph,.hh{background-color:#2a1d2c;background-image:url(habla-causa.jpg),var(--ih);background-size:cover,84px;background-position:center;background-repeat:no-repeat,repeat}
 .panel::before,.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(14,24,48,.9),rgba(14,24,48,.3))}
 .ph::before,.hh::before{background:linear-gradient(to top,rgba(34,22,38,.9),rgba(34,22,38,.3))}
 .panel>*,.hero>*{position:relative}
@@ -109,6 +137,7 @@ footer{text-align:center;padding:26px 16px;border-top:1px solid var(--line);colo
         <li>Sigue tu pedido hasta tu puerta</li>
       </ul>
       <button class="go" onclick="document.getElementById('split').scrollIntoView({behavior:'smooth'})">Elige tu camino</button>
+      <div class="mp"><img src="marca-peru.png" alt="Marca Perú"><span>Hecho en Perú</span></div>
     </div>
     <div class="art" id="art">
       <svg viewBox="0 0 600 500" role="img" aria-label="Un libro azul, una agenda de colección y un lapicero dorado">
@@ -224,6 +253,7 @@ footer{text-align:center;padding:26px 16px;border-top:1px solid var(--line);colo
 <!-- ========== HABLA CAUSA ========== -->
 <main id="hc" translate="no" hidden>
   <section class="hero hh">
+    <img class="mpill" src="marca-peru.png" alt="Marca Perú">
     <h1>Habla Causa</h1>
     <p>A collectible 2027 planner that tells the story of Peruvian cuisine. Cusco textile patterns, 3D relief cover, PEFC cream paper, delivered to your door with duties included.</p>
   </section>
@@ -264,10 +294,66 @@ footer{text-align:center;padding:26px 16px;border-top:1px solid var(--line);colo
   </section>
 </main>
 
-<footer id="foot" hidden>
-  <span class="seal">Marca Perú</span><span class="seal">ISO 9001</span><span class="seal">ISO 27001</span><span class="seal">BRCGS</span><span class="seal">PEFC</span>
-  <p>Libro de Reclamaciones · Políticas de privacidad · Términos y condiciones</p>
-  <p>Qillqa Ediciones S.A. · Prototipo académico UPN · COME1507A. Precios y datos de ejemplo.</p>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="chk" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 12l3 3 5-6" fill="none" stroke="currentColor" stroke-width="2"/></symbol></svg>
+<footer id="foot">
+  <div class="trust"><div class="in">
+    <img class="mplogo" src="marca-peru.png" alt="Marca Perú">
+    <div class="bd"><svg><use href="#chk"/></svg><div><b>ISO 9001</b><span>Gestión de la calidad</span></div></div>
+    <div class="bd"><svg><use href="#chk"/></svg><div><b>ISO 27001</b><span>Seguridad de la información</span></div></div>
+    <div class="bd"><svg><use href="#chk"/></svg><div><b>BRCGS</b><span>Estándar global de seguridad</span></div></div>
+    <div class="bd"><svg><use href="#chk"/></svg><div><b>PEFC</b><span>Papel de bosques gestionados</span></div></div>
+  </div></div>
+  <div class="fdark">
+    <div class="fmain">
+      <div class="brand">
+        <a class="logo" href="#" translate="no" onclick="vista('home');return false">Qillqa Ediciones</a>
+        <p>Editorial peruana de ciclo completo desde 1977. Creamos, tramitamos, imprimimos y enviamos libros y agendas de colección.</p>
+        <div class="soc">
+          <a href="#" aria-label="LinkedIn" onclick="return false">in</a>
+          <a href="#" aria-label="Instagram" onclick="return false"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg></a>
+          <a href="#" aria-label="Facebook" onclick="return false">f</a>
+          <a href="#" aria-label="YouTube" onclick="return false"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4 translate="no">Qillqa Books</h4>
+        <a href="#" onclick="vista('books');return false">Configura tu libro</a>
+        <a href="#" onclick="vista('books');return false">Cotiza en línea</a>
+        <a href="#" onclick="vista('books');return false">Servicios editoriales</a>
+        <a href="#" onclick="vista('books');return false">Mi cuenta B2B</a>
+      </div>
+      <div>
+        <h4 translate="no">Habla Causa</h4>
+        <a href="#" onclick="vista('hc');return false">Agenda Premium 2027</a>
+        <a href="#" onclick="vista('hc');return false">Pasaporte digital NFC</a>
+        <a href="#" onclick="vista('hc');return false">Envíos y aranceles</a>
+        <a href="#" onclick="vista('hc');return false">Ediciones de colección</a>
+      </div>
+      <div>
+        <h4>Empresa</h4>
+        <a href="#" onclick="vista('home');return false">Nosotros</a>
+        <a href="#foot">Certificaciones</a>
+        <a href="#foot">Marca Perú</a>
+        <a href="#foot">Contacto</a>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <p>Ate, Lima, Perú</p>
+        <p>ventas@qillqa.pe</p>
+        <p>+51 1 000 0000</p>
+        <p>Lunes a viernes, 9:00 a 18:00</p>
+      </div>
+    </div>
+    <div class="pay">
+      <div><span>Visa</span><span>Mastercard</span><span>PayPal</span><span>Stripe</span><span>Adyen</span><span>Apple Pay</span><span>SWIFT</span><span>Carta de crédito</span></div>
+      <a class="lib" href="#" onclick="return false"><svg viewBox="0 0 24 24"><path d="M3 5h8v14H3zM13 5h8v14h-8z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 9h2M16 9h2M6 13h2M16 13h2" stroke="currentColor" stroke-width="2"/></svg><span>Libro de<br>Reclamaciones</span></a>
+    </div>
+    <div class="fbar">
+      <span>© 2026 Qillqa Ediciones S.A. Todos los derechos reservados.</span>
+      <span><a href="#" onclick="return false">Política de privacidad</a><a href="#" onclick="return false">Términos y condiciones</a><a href="#" onclick="return false">Cookies</a></span>
+      <span style="width:100%">Prototipo académico UPN · COME1507A. Precios y datos de ejemplo.</span>
+    </div>
+  </div>
 </footer>
 <div id="veil"></div>
 <button class="fab" id="fab" translate="no" hidden></button>
@@ -328,7 +414,6 @@ window.vista = v => {
   veil.style.opacity = 1;
   setTimeout(() => {
     ["home", "books", "hc"].forEach(id => $(id).hidden = id !== v);
-    $("foot").hidden = v === "home";
     const f = $("fab");
     f.hidden = v === "home";
     f.textContent = v === "books" ? "Ir a Habla Causa" : "Go to Qillqa Books";
@@ -424,8 +509,8 @@ window.alerta = () => {
 };
 
 const im = new Image();
-im.onload = () => { const a = $("art"); a.innerHTML = ""; a.style.background = "url(fondo-inicio.jpg) center/cover"; };
-im.src = "fondo-inicio.jpg";
+im.onload = () => { const a = $("art"); a.innerHTML = ""; a.style.background = "url(qillqa-portada.jpg) center/cover"; };
+im.src = "qillqa-portada.jpg";
 
 await initFB();
 calc(); tot(); historial();
